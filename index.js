@@ -72,10 +72,14 @@ var exchange_text = exports.exchange_text = function exchange_text(text, options
     //<M></M>      中号字体（2倍高）
     //<D></D>      中号字体（2倍宽）
     //<B></B>      大号字体（2倍高宽）
-    //<C></C>      居中
+    //<C></C>      Align Center
+    //<R></R>      Align Right
     //<CM></CM>    中号字体居中
     //<CD></CD>    中号字体居中
     //<CB></CB>    大号字体居中
+    //<RM></RM>    中号字体居中
+    //<RD></RD>    中号字体居中
+    //<RB></RB>    大号字体居中
     //<QR></QR>  二维码图片地址
     //<QRI></QRI>  二维码图片地址
     //<PCN></PCN>  公众号
@@ -85,6 +89,8 @@ var exchange_text = exports.exchange_text = function exchange_text(text, options
     // var b_end_bytes         = new Buffer([29, 33, 0]);
     var c_start_bytes       = new Buffer([27, 97, 1]);
     var c_end_bytes         = new Buffer([]); // [ 27, 97, 0 ];
+    var r_start_bytes       = new Buffer([27, 97, 2]);
+    var r_end_bytes         = new Buffer([]); // [ 27, 97, 0 ];
     // var d_start_bytes       = new Buffer([27, 50, 27, 97, 0, 29, 33, 16]);
     // var d_end_bytes         = new Buffer([29, 33, 0]);
     // var cm_start_bytes      = new Buffer([27, 50, 29, 33, 1, 27, 97, 1]);
@@ -105,12 +111,19 @@ var exchange_text = exports.exchange_text = function exchange_text(text, options
     var cb_end_bytes        = new Buffer([27, 33, 0, 28, 33, 0]);
     var cd_start_bytes      = new Buffer([27, 97, 1, 27, 33, 32, 28, 33, 4]);
     var cd_end_bytes        = new Buffer([27, 33, 0, 28, 33, 0]);
+    var rm_start_bytes      = new Buffer([27, 97, 2, 27, 33, 16, 28, 33, 8]);
+    var rm_end_bytes        = new Buffer([27, 33, 0, 28, 33, 0]);
+    var rb_start_bytes      = new Buffer([27, 97, 2, 27, 33, 48, 28, 33, 12]);
+    var rb_end_bytes        = new Buffer([27, 33, 0, 28, 33, 0]);
+    var rd_start_bytes      = new Buffer([27, 97, 2, 27, 33, 32, 28, 33, 4]);
+    var rd_end_bytes        = new Buffer([27, 33, 0, 28, 33, 0]);
     var d_start_bytes       = new Buffer([27, 33, 32, 28, 33, 4]);
     var d_end_bytes         = new Buffer([27, 33, 0, 28, 33, 0]);
 
     // 居中
     var align_center_bytes  = new Buffer([27, 97, 1]);
     var align_left_bytes    = new Buffer([27, 97, 0]);
+    var align_right_bytes   = new Buffer([27, 97, 2]);
     // 设置行间距 默认值为8即1mm
     var default_space_bytes = new Buffer([27, 50]);
     var none_space_bytes    = new Buffer([27, 51, 0]);
@@ -164,6 +177,12 @@ var exchange_text = exports.exchange_text = function exchange_text(text, options
             else if (text.substring(i, i + 4) == "</C>") {
                 bytes.concat(c_end_bytes); i += 3;
             }
+            else if (text.substring(i, i + 3) == "<R>") {
+                bytes.concat(r_start_bytes); i += 2;
+            }
+            else if (text.substring(i, i + 4) == "</R>") {
+                bytes.concat(r_end_bytes); i += 3;
+            }
             else if (text.substring(i, i + 4) == "<CM>") {
                 bytes.concat(cm_start_bytes); i += 3;
             }
@@ -181,6 +200,24 @@ var exchange_text = exports.exchange_text = function exchange_text(text, options
             }
             else if (text.substring(i, i + 5) == "</CB>") {
                 bytes.concat(cb_end_bytes); i += 4;
+            }
+            else if (text.substring(i, i + 4) == "<RM>") {
+                bytes.concat(rm_start_bytes); i += 3;
+            }
+            else if (text.substring(i, i + 5) == "</RM>") {
+                bytes.concat(rm_end_bytes); i += 4;
+            }
+            else if (text.substring(i, i + 4) == "<RD>") {
+                bytes.concat(rd_start_bytes); i += 3;
+            }
+            else if (text.substring(i, i + 5) == "</RD>") {
+                bytes.concat(rd_end_bytes); i += 4;
+            }
+            else if (text.substring(i, i + 4) == "<RB>") {
+                bytes.concat(rb_start_bytes); i += 3;
+            }
+            else if (text.substring(i, i + 5) == "</RB>") {
+                bytes.concat(rb_end_bytes); i += 4;
             }
 			else if (text.substring(i, i + 4) == "<QR>") {
 
